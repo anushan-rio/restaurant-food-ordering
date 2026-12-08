@@ -9,18 +9,22 @@ public class LoginResponseDto {
     private Long userId;
     private String email;
     private Set<String> roles;
+    private Long restaurantId;
 
     public LoginResponseDto() {
     }
 
-    public LoginResponseDto(String token, Long userId, String email, Set<String> roles) {
+    public LoginResponseDto(String token, Long userId, String email, Set<String> roles, Long restaurantId) {
         this.token = token;
         this.userId = userId;
         this.email = email;
         this.roles = roles;
+        this.restaurantId = restaurantId;
     }
 
     // ---- Getters and Setters ----
+    public Long getRestaurantId() { return restaurantId; }
+    public void setRestaurantId(Long restaurantId) { this.restaurantId = restaurantId; }
 
     public String getToken() {
         return token;

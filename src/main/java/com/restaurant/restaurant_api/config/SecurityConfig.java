@@ -23,27 +23,24 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    
-    //New Build Jenikns test
-    //Test Build
-    //Welcome
-    
-    
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(Customizer.withDefaults())                       // NEW
+            .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()   // NEW
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/error").permitAll()
+                .requestMatchers("/api/users/*/profile-picture").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/admin/products").hasAnyRole("ADMIN", "MANAGER", "WAITER")
+                .requestMatchers(HttpMethod.GET, "/api/admin/categories").hasAnyRole("ADMIN", "MANAGER", "WAITER")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/restaurants/**").hasRole("ADMIN")
-                .requestMatchers("/api/users/*/profile-picture").permitAll()
+                .requestMatchers("/api/staff/**").hasAnyRole("ADMIN", "MANAGER", "WAITER")
                 .anyRequest().authenticated()
             )
             .httpBasic(basic -> basic.disable())

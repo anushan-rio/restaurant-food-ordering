@@ -91,7 +91,7 @@ public class AuthService {
                 .map(Role::getName)
                 .collect(Collectors.toSet());
 
-        return new LoginResponseDto(token, user.getId(), user.getEmail(), roleNames);
+        return new LoginResponseDto(token, user.getId(), user.getEmail(), roleNames, user.getRestaurantId());
     }
     
 }
